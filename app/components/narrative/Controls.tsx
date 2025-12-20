@@ -3,20 +3,12 @@
 import { useApiFlowStore } from "../../state/apiFlowStore";
 
 export default function Controls() {
-  const { dispatch, setAutoRun } = useApiFlowStore();
+  const { start, reset } = useApiFlowStore();
 
   return (
     <div style={{ marginTop: 30, display: "flex", gap: 12 }}>
-      <button onClick={() => setAutoRun(true)}>Start</button>
-
-      <button
-        onClick={() => {
-          setAutoRun(false);
-          dispatch("RESET");
-        }}
-      >
-        Reset
-      </button>
+      <button onClick={start}>Start</button>
+      <button onClick={reset}>Reset</button>
     </div>
   );
 }

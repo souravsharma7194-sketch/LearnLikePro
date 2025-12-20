@@ -2,29 +2,29 @@
 
 import { useEffect, useRef } from "react";
 import { useApiFlowStore } from "../../state/apiFlowStore";
-import { requestTimeline, runTimeline } from "../../engine/timeline";
+import { requestTimeline } from "../../engine/timeline";
 
 export default function SceneController() {
-  const { state, autoRun, dispatch } = useApiFlowStore();
-  const abortRef = useRef<AbortController | null>(null);
+  const { autoRun, dispatch } = useApiFlowStore();
+  const indexRef = useRef(0);
 
   useEffect(() => {
-    if (!autoRun || state !== "idle") return;
+    if (!autoRun) return;
 
-    abortRef.current?.abort();
-    abortRef.current = new AbortController();
+    indexRef.current = 0;
 
-    const cleanup = runTimeline(
-      requestTimeline,
-      dispatch,
-      abortRef.current.signal
-    );
+    const interval = setInterval(() => {
+      const event = requestTimeline[indexRef.current];
+      if (!event) {
+        clearInterval(interval);
+        return;
+      }
+      dispatch(event);
+      indexRef.current++;
+    }, 800);
 
-    return () => {
-      abortRef.current?.abort();
-      cleanup?.();
-    };
-  }, [autoRun, state, dispatch]);
+    return () => clearInterval(interval);
+  }, [autoRun, dispatch]);
 
   return null;
 }

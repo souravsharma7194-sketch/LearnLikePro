@@ -1,19 +1,24 @@
-interface PacketProps {
-  x: number;
-}
+"use client";
 
-export default function Packet({ x }: PacketProps) {
+import { motion } from "framer-motion";
+
+export default function Packet({ x }: { x: number }) {
   return (
-    <div
+    <motion.div
+      animate={{ x }}
+      transition={{
+        type: "spring",
+        stiffness: 120,
+        damping: 18,
+      }}
       style={{
         position: "absolute",
         top: 120,
-        left: x + 65,
+        left: 65,
         width: 20,
         height: 20,
         borderRadius: "50%",
         background: "#38bdf8",
-        transition: "left 0.6s ease",
       }}
     />
   );

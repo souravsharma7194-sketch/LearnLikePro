@@ -8,7 +8,8 @@ interface ApiFlowStore {
   state: ApiFlowState;
   autoRun: boolean;
   dispatch: (event: ApiFlowEvent) => void;
-  setAutoRun: (value: boolean) => void;
+  start: () => void;
+  reset: () => void;
 }
 
 export const useApiFlowStore = create<ApiFlowStore>((set, get) => ({
@@ -16,11 +17,12 @@ export const useApiFlowStore = create<ApiFlowStore>((set, get) => ({
   autoRun: false,
 
   dispatch: (event) => {
-    const currentState = get().state;
-    const nextState = stateGraph[currentState][event];
-    if (!nextState) return;
-    set({ state: nextState });
+    const current = get().state;
+    const next = stateGraph[current]?.[event];
+    if (!next) return;
+    set({ state: next });
   },
 
-  setAutoRun: (value) => set({ autoRun: value }),
+  start: () => set({ autoRun: true }),
+  reset: () => set({ state: "idle", autoRun: false }),
 }));
