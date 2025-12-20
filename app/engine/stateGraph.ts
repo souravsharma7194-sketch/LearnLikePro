@@ -1,6 +1,5 @@
 import { ApiFlowState, ApiFlowEvent } from "../types/apiFlow";
 
-// State machine definition (pure logic)
 export const stateGraph: Record<
   ApiFlowState,
   Partial<Record<ApiFlowEvent, ApiFlowState>>

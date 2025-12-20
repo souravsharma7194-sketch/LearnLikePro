@@ -1,34 +1,20 @@
 interface PacketProps {
-  activeNode: "client" | "api" | "db" | null;
+  x: number;
 }
 
-export default function Packet({ activeNode }: PacketProps) {
-  const colors = {
-    client: "#0ea5e9",
-    api: "#fbbf24",
-    db: "#22c55e",
-  };
-
-  const positions = {
-    client: "0px",
-    api: "180px",
-    db: "360px",
-  };
-
-  const left = activeNode ? positions[activeNode] : "0px";
-
+export default function Packet({ x }: PacketProps) {
   return (
     <div
       style={{
+        position: "absolute",
+        top: 120,
+        left: x + 65,
         width: 20,
         height: 20,
         borderRadius: "50%",
-        background: activeNode ? colors[activeNode] : "#64748b",
-        position: "relative",
-        left,
-        transition: "all 0.5s ease",
-        marginTop: 20,
+        background: "#38bdf8",
+        transition: "left 0.6s ease",
       }}
-    ></div>
+    />
   );
 }
